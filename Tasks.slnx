@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Tasks.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

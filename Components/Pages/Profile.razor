@@ -1,0 +1,56 @@
+﻿@page "/profile"
+
+<!-- Main heading for the page -->
+<h2 style="text-align:center; margin-top:20px;">Student Profile</h2>
+
+<!-- 
+    This div contains the student's photo. 
+    We are centering it horizontally and giving it some top margin. 
+    The image has rounded corners to make it look nicer.
+-->
+<div style="text-align:center; margin-top:20px;">
+    <img src="images/Student.jpg"
+         alt="Student Photo"
+         style="width:200px; border-radius:10px;" />
+</div>
+
+<!-- 
+    Display the student's name using the Razor variable @studentName. 
+    The heading is centered and has a small margin from the photo.
+-->
+<h3 style="text-align:center; margin-top:10px;">@studentName</h3>
+
+<!-- 
+    Display the course the student is enrolled in. 
+    We use the Razor variable @courseName here. 
+    Centered text with a readable font size.
+-->
+<p style="text-align:center; font-size:18px;">
+    Course: @courseName
+</p>
+
+<!-- 
+    Display the batch year of the student using @batchYear. 
+    Centered text for consistency with the rest of the profile.
+-->
+<p style="text-align:center; font-size:18px;">
+    Batch Year: @batchYear
+</p>
+
+@code {
+    // Variable to store the student's name
+    string studentName = "Student Name";
+
+    // Variable to store the course name
+    string courseName = ".NET MAUI Hybrid Training";
+
+    // Variable to store the batch year
+    string batchYear = "2025";
+
+    /* 
+       Notes:
+       - These are static variables for now.
+       - Later, they can be replaced with dynamic values coming from a database or API.
+       - Using Razor syntax (@variable) allows us to render C# variables directly in HTML.
+    */
+}

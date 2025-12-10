@@ -1,0 +1,76 @@
+﻿@page "/monkeys"
+
+<h2 style="text-align:center; margin-top:20px;">Monkeys List</h2>
+
+@* If the list is empty, show a friendly message *@
+@if (MonkeysList.Count == 0)
+{
+    <p style="text-align:center; margin-top:20px; font-size:18px; color:gray;">
+        No monkeys found
+    </p>
+}
+else
+{
+    @* Loop through each monkey and display its details in a card *@
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; margin-top:20px;">
+        @foreach (var monkey in MonkeysList)
+        {
+            <div style="border:1px solid #ccc; border-radius:10px; width:250px; margin:10px; padding:10px; text-align:center; box-shadow:0 0 6px rgba(0,0,0,0.2);">
+
+                @* Only show image if it's not empty *@
+                @if (!string.IsNullOrEmpty(monkey.Image))
+                {
+                    <img src="@monkey.Image" alt="@monkey.Name" 
+                         style="width:200px; height:180px; object-fit:cover; border-radius:10px;" />
+                }
+
+                @* Display the monkey's name and location *@
+                <h3 style="margin-top:10px;">@monkey.Name</h3>
+                <p>Location: @monkey.Location</p>
+            </div>
+        }
+    </div>
+}
+
+@* Optional: link for more info about monkeys *@
+<div style="text-align:center; margin-top:30px;">
+    <a href="https://en.wikipedia.org/wiki/Monkey" 
+       target="_blank" 
+       style="font-size:18px; color:#0078d7; text-decoration:none;">
+        More Monkeys on this link
+    </a>
+</div>
+
+@code {
+
+    // Class to hold monkey details
+    public class Monkey
+    {
+        public string Name { get; set; }      // Name of the monkey
+        public string Location { get; set; }  // Natural habitat
+        public string Image { get; set; }     // Path to image
+    }
+
+    // Our list of monkeys with their images
+    List<Monkey> MonkeysList = new List<Monkey>
+    {
+        new Monkey
+        {
+            Name = "Baboon",
+            Location = "Africa & Asia",
+            Image = "/images/Baboon.jpeg"
+        },
+        new Monkey
+        {
+            Name = "Capuchin Monkey",
+            Location = "Central & South America",
+            Image = "/images/CapuchinMonkey.jpeg"
+        },
+        new Monkey
+        {
+            Name = "Blue Monkey",
+            Location = "Central and East Africa",
+            Image = "/images/BlueMonkey.jpg"
+        }
+    };
+}

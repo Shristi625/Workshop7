@@ -1,0 +1,51 @@
+﻿@page "/intro"
+
+<!-- 
+    Main heading of the page.
+    This welcomes users to Islington College.
+    We center it and add some top margin for spacing.
+-->
+<h1 style="text-align:center; margin-top:20px;">
+    Welcome to Islington College
+</h1>
+
+<!-- 
+    Section to display the college photo.
+    The image is centered, has a fixed width, and slightly rounded corners 
+    to make it look nicer and more visually appealing.
+-->
+<div style="text-align:center; margin-top:20px;">
+    <img src="images/is.jpg"
+         alt="Islington College"
+         style="width:300px; border-radius:10px;" />
+</div>
+
+<!-- 
+    Paragraph describing the college.
+    We give it some margin for spacing and justify the text for a neat appearance.
+    This is static content explaining what the college offers.
+-->
+<p style="margin:20px; font-size:18px; text-align:justify;">
+    Islington College is one of Nepal’s leading institutions offering internationally
+    recognized IT, Business, and A-Level programmes. With modern facilities and
+    industry-focused teaching, the college prepares students for global careers.
+</p>
+
+<!-- 
+    A call-to-action link for users to learn more about the A-Level programme.
+    The link opens in a new tab (target="_blank") so users don't lose the page.
+    We style it to match the page font size and use a nice blue color for visibility.
+-->
+<p style="text-align:center; margin-top:20px;">
+    <a href="https://islington.edu.np/a-level" 
+       target="_blank" 
+       style="font-size:18px; color:#007acc;">
+        Learn more about our A-Level Programme →
+    </a>
+</p>
+
+@* Notes: 
+   - This page uses only static content for now.
+   - Later, you could make headings, descriptions, or images dynamic using Razor variables.
+   - Styling is done inline for simplicity, but CSS classes can be added for cleaner code.
+*@
